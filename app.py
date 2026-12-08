@@ -8,6 +8,11 @@ from pathlib import Path
 import pandas as pd
 import altair as alt
 
+st.markdown("""
+<style>
+header[data-testid="stHeader"] { display: none; }
+footer[data-testid="stFooter"] { display: none; }
+</style>""", unsafe_allow_html=True)
 
 DB_PATH = Path(__file__).with_name("cognitick.db")
 st.set_page_config(page_title="CogniTick", page_icon="cognitick-logo.png", layout="centered")
@@ -175,9 +180,6 @@ def tick_timer(which):
                 st.session_state.notice = "Break finished. Time to focus again!"
             st.session_state[left_key] = st.session_state[f"{which}_total"] * 60
 
-def header():
-    st.markdown("<div class='brand'><span class='brand-icon'></span> CogniTick</div>"
-                "<div class='tagline'>Small steps make big progress.</div>", unsafe_allow_html=True)
 
 def login_view():
     st.markdown("<div style='height:5vh'></div>", unsafe_allow_html=True)
@@ -433,14 +435,14 @@ def settings_page():
 
  
 if st.session_state.user is None:
-    header()
+    
     login_view()
 else:
     uid = st.session_state.user["user_id"]
-    header()
+    
     st.markdown(f"<div style='text-align:right;color:#987486;font-size:12px'>Hi, {st.session_state.user['username']}! 🌼</div>",
                 unsafe_allow_html=True)
-    # Tick both clocks. The running timer triggers a one-second rerun below.
+    
     tick_timer("focus")
     tick_timer("break")
     pages = ["Home", "Stats", "History", "Settings"]
