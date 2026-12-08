@@ -1,1 +1,1 @@
-# Cognitik
+# Cognitick
